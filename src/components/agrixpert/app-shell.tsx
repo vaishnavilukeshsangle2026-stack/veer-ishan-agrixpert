@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import logoMark from "@/assets/agrixpert-logo-mark.png.asset.json";
 import type { Lang } from "@/lib/agrixpert-data";
 import { useApp } from "./app-context";
 import { FeatureDialog } from "./feature-dialog";
@@ -42,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className={`sidebar-backdrop${menuOpen ? " open" : ""}`} onClick={() => setMenuOpen(false)} />
       <aside className={`sidebar${menuOpen ? " open" : ""}`}>
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">✿</span>
+          <img className="brand-logo" src={logoMark.url} alt="" width={44} height={44} />
           <span>
             <b>AGRIXPERT</b>
             <small>GROW SMARTER</small>

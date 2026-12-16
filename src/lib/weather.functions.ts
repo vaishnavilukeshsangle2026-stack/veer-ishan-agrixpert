@@ -1,42 +1,76 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { describeWeatherCode } from "./weather-codes";
 
+export type WeatherDay = { date: string; maxC: number; icon: string };
 export type Weather =
   | { mode: "demo"; city: string }
-  | { mode: "live"; city: string; temperatureC: number; humidity: number; description: string };
+  | {
+      mode: "live";
+      city: string;
+      temperatureC: number;
+      humidity: number;
+      description: string;
+      icon: string;
+      days: WeatherDay[];
+    };
 
-/** Live reading from OpenWeather when OPENWEATHER_API_KEY is set; sample mode otherwise. */
-export const getWeather = createServerFn({ method: "GET" })
-  .inputValidator((d) => z.object({ city: z.string().trim().min(1).max(80) }).parse(d))
-  .handler(async ({ data }): Promise<Weather> => {
-    const key = process.env["OPENWEATHER_API_KEY"];
-    if (!key) return { mode: "demo", city: data.city };
-    const url = new URL("https://api.openweathermap.org/data/2.5/weather");
-    url.searchParams.set("q", data.city);
-    url.searchParams.set("appid", key);
-    url.searchParams.set("units", "metric");
-    try {
-      const res = await fetch(url);
-      if (!res.ok) {
-        console.error("Weather service failed", res.status);
-        return { mode: "demo", city: data.city };
-      }
-      const parsed = z
-        .object({
-          main: z.object({ temp: z.number(), humidity: z.number() }),
-          weather: z.array(z.object({ description: z.string() })).min(1),
-        })
-        .safeParse(await res.json());
-      if (!parsed.success) return { mode: "demo", city: data.city };
-      return {
-        mode: "live",
-        city: data.city,
-        temperatureC: parsed.data.main.temp,
-        humidity: parsed.data.main.humidity,
-        description: parsed.data.weather[0]?.description ?? "",
-      };
-    } catch (error) {
-      console.error("Weather service unreachable", error);
-      return { mode: "demo", city: data.city };
+const NASHIK = { city: "Nashik", latitude: 19.9975, longitude: 73.7898 };
+
+const responseSchema = z.object({
+  current: z.object({
+    temperature_2m: z.number(),
+    relative_humidity_2m: z.number(),
+    weather_code: z.number(),
+  }),
+  daily: z.object({
+    time: z.array(z.string()),
+    weather_code: z.array(z.number()),
+    temperature_2m_max: z.array(z.number()),
+  }),
+});
+
+/** Live Nashik weather from Open-Meteo (no key needed); sample mode when the service fails. */
+export const getWeather = createServerFn({ method: "GET" }).handler(async (): Promise<Weather> => {
+  const demo: Weather = { mode: "demo", city: NASHIK.city };
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.searchParams.set("latitude", String(NASHIK.latitude));
+  url.searchParams.set("longitude", String(NASHIK.longitude));
+  url.searchParams.set("current", "temperature_2m,relative_humidity_2m,weather_code");
+  url.searchParams.set("daily", "weather_code,temperature_2m_max");
+  url.searchParams.set("timezone", "Asia/Kolkata");
+  url.searchParams.set("forecast_days", "5");
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      console.error("Weather service failed", res.status);
+      return demo;
     }
-  });
+    const parsed = responseSchema.safeParse(await res.json());
+    if (!parsed.success) {
+      console.error("Weather service returned an unexpected shape");
+      return demo;
+    }
+    const { current, daily } = parsed.data;
+    const days: WeatherDay[] = [];
+    daily.time.slice(0, 5).forEach((date, i) => {
+      const maxC = daily.temperature_2m_max[i];
+      const code = daily.weather_code[i];
+      if (maxC !== undefined && code !== undefined) days.push({ date, maxC, icon: describeWeatherCode(code).icon });
+    });
+    if (days.length < 5) return demo;
+    const now = describeWeatherCode(current.weather_code);
+    return {
+      mode: "live",
+      city: NASHIK.city,
+      temperatureC: current.temperature_2m,
+      humidity: current.relative_humidity_2m,
+      description: now.description,
+      icon: now.icon,
+      days,
+    };
+  } catch (error) {
+    console.error("Weather service unreachable", error);
+    return demo;
+  }
+});

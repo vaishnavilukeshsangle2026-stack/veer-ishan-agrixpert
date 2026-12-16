@@ -36,3 +36,4 @@ use the editor.
 - Each screen is its own route under `src/routes`; the shared sidebar/top bar is `src/components/agrixpert/app-shell.tsx`, mounted in `__root.tsx`. Why: replaces the original single-page switcher.
 - AI calls go through `src/lib/ai.server.ts` (Lovable AI Gateway, streamed and read to the end on the server), exposed by `src/lib/ai.functions.ts`. Why: replaces the original Python backend; keys never reach the browser.
 - Saved reports stay in the browser (`localStorage`, key `agrixpertReports`). Why: the site has no accounts, same as the original.
+- Weather comes from `getWeather` in `src/lib/weather.functions.ts` (a keyless public forecast service), shared through `src/lib/weather-query.ts`; on any failure it returns sample mode and pages label the numbers as samples. Why: the user chose live weather without an account, and the page must never break when the service is down.

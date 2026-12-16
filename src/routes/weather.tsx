@@ -1,15 +1,8 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-router";
 import { PageTitle } from "@/components/agrixpert/parts";
-import { sampleForecast } from "@/lib/agrixpert-data";
 import { pageHead } from "@/lib/seo";
-import { getWeather } from "@/lib/weather.functions";
-
-const weatherQuery = queryOptions({
-  queryKey: ["weather", "Nashik"],
-  queryFn: () => getWeather({ data: { city: "Nashik" } }),
-  staleTime: 10 * 60 * 1000,
-});
+import { forecastTiles, weatherQuery } from "@/lib/weather-query";
 
 export const Route = createFileRoute("/weather")({
   head: () =>
@@ -24,8 +17,6 @@ export const Route = createFileRoute("/weather")({
   notFoundComponent: () => <div className="empty">Weather information was not found.</div>,
   component: WeatherPage,
 });
-
-const days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
 
 function WeatherPage() {
   const { data } = useSuspenseQuery(weatherQuery);
@@ -46,7 +37,7 @@ function WeatherPage() {
               <b>{live ? `${live.city} · Live · Humidity ${live.humidity}%` : "Nashik · Demo data"}</b>
               <p>{live ? live.description : "Partly cloudy"}</p>
             </div>
-            <div className="weather-icon">🌤</div>
+            <div className="weather-icon">{live ? live.icon : "🌤"}</div>
           </div>
         </div>
         <div className="panel">
@@ -60,19 +51,19 @@ function WeatherPage() {
           <h3>Weather connection</h3>
           <p className="muted">
             {live
-              ? "Live weather is connected. The 5-day forecast below is still a sample."
-              : "Live weather is not connected yet. The values shown are illustrative demo values, not live readings."}
+              ? "Live weather for Nashik is connected. Weather data by Open-Meteo.com."
+              : "Live weather could not be reached right now. The values shown are illustrative sample values, not live readings."}
           </p>
         </div>
       </div>
       <div className="panel" style={{ marginTop: 14 }}>
-        <h3>5-day sample forecast</h3>
+        <h3>{live ? "5-day forecast" : "5-day sample forecast"}</h3>
         <div className="forecast">
-          {days.map((d, i) => (
-            <div key={d}>
-              {d}
-              <b>{sampleForecast.temps[i]}°</b>
-              {sampleForecast.icons[i]}
+          {forecastTiles(data, live ? "Today" : undefined).map((t, i) => (
+            <div key={i}>
+              {t.label}
+              <b>{t.temp}°</b>
+              {t.icon}
             </div>
           ))}
         </div>

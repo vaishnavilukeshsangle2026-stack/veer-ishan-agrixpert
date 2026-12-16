@@ -1,9 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/agrixpert/app-context";
 import { FeatureCard } from "@/components/agrixpert/parts";
-import { features, sampleForecast } from "@/lib/agrixpert-data";
+import { features } from "@/lib/agrixpert-data";
 import { pageHead } from "@/lib/seo";
+import { forecastTiles, weatherQuery } from "@/lib/weather-query";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -11,13 +13,18 @@ export const Route = createFileRoute("/")({
       "AGRIXPERT | Smart Farming Companion",
       "Explore plant health, soil, weather and crop guidance in English, Hindi and Marathi — a nature-inspired smart farming companion.",
     ),
+  loader: ({ context }) => context.queryClient.ensureQueryData(weatherQuery),
+  errorComponent: (_props: ErrorComponentProps) => (
+    <div className="empty">This page could not load. Please try again.</div>
+  ),
+  notFoundComponent: () => <div className="empty">This page was not found.</div>,
   component: Index,
 });
 
-const days = ["Today", "Tue", "Wed", "Thu", "Fri"];
-
 function Index() {
   const { tr, lang, reports } = useApp();
+  const { data: weather } = useSuspenseQuery(weatherQuery);
+  const live = weather.mode === "live" ? weather : null;
   // The date depends on the visitor's clock, so it is filled in after the page loads.
   const [today, setToday] = useState("");
   useEffect(() => {
@@ -97,21 +104,21 @@ function Index() {
           <h3>{tr("weatherTitle")}</h3>
           <div className="weather-row">
             <div>
-              <div className="weather-temp">28°</div>
-              <p>Partly cloudy · Sample Nashik reading</p>
+              <div className="weather-temp">{live ? Math.round(live.temperatureC) : 28}°</div>
+              <p>{live ? `${live.description} · Nashik · Humidity ${live.humidity}%` : "Partly cloudy · Sample Nashik reading"}</p>
             </div>
-            <div className="weather-icon">🌤</div>
+            <div className="weather-icon">{live ? live.icon : "🌤"}</div>
           </div>
           <div className="forecast">
-            {days.map((d, i) => (
-              <div key={d}>
-                {d}
-                <b>{sampleForecast.temps[i]}°</b>
-                {sampleForecast.icons[i]}
+            {forecastTiles(weather, "Today").map((t, i) => (
+              <div key={i}>
+                {t.label}
+                <b>{t.temp}°</b>
+                {t.icon}
               </div>
             ))}
           </div>
-          <p className="muted">{tr("weatherSub")}</p>
+          <p className="muted">{tr(live ? "weatherSubLive" : "weatherSub")}</p>
         </section>
         <section className="panel">
           <h3>{tr("tipsTitle")}</h3>

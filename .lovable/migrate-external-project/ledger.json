@@ -37,9 +37,9 @@
   {
     "capability": "weather endpoint /api/weather",
     "source": "backend/main.py (OpenWeather, OPENWEATHER_API_KEY)",
-    "outcome": "preserve provider as server function; sample data without key",
-    "status": "pending",
-    "next_action": "user decides: OpenWeather key, keyless live weather, or keep sample"
+    "outcome": "user chose keyless live weather: server function on Open-Meteo (Nashik current + 5-day), sample fallback on failure",
+    "status": "verified",
+    "next_action": "none"
   },
   {
     "capability": "health endpoint /api/health",
@@ -58,9 +58,9 @@
   {
     "capability": "secrets",
     "source": "backend/.env.example (placeholders only)",
-    "outcome": "GEMINI_* not needed; OPENWEATHER_API_KEY optional",
-    "status": "pending",
-    "next_action": "see weather"
+    "outcome": "none needed (GEMINI_* replaced by AI Gateway; OpenWeather replaced by keyless Open-Meteo)",
+    "status": "n/a",
+    "next_action": "none"
   },
   {
     "capability": "voice input",

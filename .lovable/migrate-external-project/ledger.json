@@ -1,0 +1,72 @@
+[
+  {
+    "capability": "code (static site: 11 screens, 42 tool cards, tool dialog, search)",
+    "source": "index.html, app.js, styles.css",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "translations (English, Hindi, Marathi)",
+    "source": "app.js",
+    "outcome": "migrate",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "saved reports (browser-local) and JSON export",
+    "source": "app.js localStorage agrixpertReports",
+    "outcome": "migrate (kept browser-local, same key)",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "AI chat endpoint /api/chat",
+    "source": "backend/main.py (Gemini, GEMINI_API_KEY)",
+    "outcome": "replace with server function on Lovable AI Gateway",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "AI plant image analysis /api/diagnose",
+    "source": "backend/main.py (Gemini vision)",
+    "outcome": "replace with server function on Lovable AI Gateway, wired to scanner form",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "weather endpoint /api/weather",
+    "source": "backend/main.py (OpenWeather, OPENWEATHER_API_KEY)",
+    "outcome": "preserve provider as server function; sample data without key",
+    "status": "pending",
+    "next_action": "user decides: OpenWeather key, keyless live weather, or keep sample"
+  },
+  {
+    "capability": "health endpoint /api/health",
+    "source": "backend/main.py",
+    "outcome": "dropped: no caller in the site",
+    "status": "accepted",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema / records / auth / storage / payments / email / schedules / webhooks",
+    "source": "absent in source",
+    "outcome": "none to migrate",
+    "status": "n/a",
+    "next_action": "none"
+  },
+  {
+    "capability": "secrets",
+    "source": "backend/.env.example (placeholders only)",
+    "outcome": "GEMINI_* not needed; OPENWEATHER_API_KEY optional",
+    "status": "pending",
+    "next_action": "see weather"
+  },
+  {
+    "capability": "voice input",
+    "source": "app.js SpeechRecognition",
+    "outcome": "migrate",
+    "status": "migrated, unverified",
+    "next_action": "user tries the microphone button in Chrome"
+  }
+]

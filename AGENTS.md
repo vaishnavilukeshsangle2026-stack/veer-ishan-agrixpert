@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The look comes from `src/agrixpert.css`, the stylesheet ported from the imported AGRIXPERT site; pages use its class names (`.panel`, `.tool-card`, `.card-grid`, `.data-table`) rather than Tailwind utilities. Why: keeps the imported design identical.
+- All copy, tool lists and translations live in `src/lib/agrixpert-data.ts`. Why: one place to edit content in three languages.
+- Each screen is its own route under `src/routes`; the shared sidebar/top bar is `src/components/agrixpert/app-shell.tsx`, mounted in `__root.tsx`. Why: replaces the original single-page switcher.
+- AI calls go through `src/lib/ai.server.ts` (Lovable AI Gateway, streamed and read to the end on the server), exposed by `src/lib/ai.functions.ts`. Why: replaces the original Python backend; keys never reach the browser.
+- Saved reports stay in the browser (`localStorage`, key `agrixpertReports`). Why: the site has no accounts, same as the original.

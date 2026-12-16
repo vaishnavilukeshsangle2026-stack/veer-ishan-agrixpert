@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useApp } from "@/components/agrixpert/app-context";
 import { PageTitle } from "@/components/agrixpert/parts";
 import { pageHead } from "@/lib/seo";
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/reports")({
 });
 
 function ReportsPage() {
-  const { reports } = useApp();
+  const { reports, user } = useApp();
 
   function exportReports() {
     const blob = new Blob([JSON.stringify(reports, null, 2)], { type: "application/json" });
@@ -26,7 +26,17 @@ function ReportsPage() {
 
   return (
     <>
-      <PageTitle title="My Reports" desc="Your plant scan notes and saved farming observations on this device." />
+      <PageTitle title="My Reports" desc="Your plant scan notes and saved farming observations." />
+      {user ? (
+        <p className="sync-note" data-testid="sync-note">
+          Saved to your account ({user.email}). Sign in on any phone or computer to see these reports.
+        </p>
+      ) : (
+        <p className="sync-note" data-testid="sync-note">
+          These reports are saved only on this device. <Link to="/auth">Sign in</Link> to keep them on all your
+          devices.
+        </p>
+      )}
       <div className="panel">
         <div className="section-head">
           <h2>Saved reports ({reports.length})</h2>

@@ -45,7 +45,8 @@ const languageToast: Record<Lang, string> = {
 };
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { lang, setLang, tr, toast, toastMessage, toastVisible } = useApp();
+  const { lang, setLang, tr, toast, toastMessage, toastVisible, user, signOut } = useApp();
+  const initial = (user?.email.charAt(0) || "F").toUpperCase();
   const pathname = useLocation({ select: (l) => l.pathname });
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -93,14 +94,32 @@ export function AppShell({ children }: { children: ReactNode }) {
             <b>{tr("smallSteps")}</b>
             <p>{tr("ecoText")}</p>
           </div>
-          <div className="profile">
-            <div className="avatar">F</div>
-            <span>
-              <b>{tr("farmerProfile")}</b>
-              <small>{tr("demoAccount")}</small>
-            </span>
-            <span className="dots">•••</span>
-          </div>
+          {user ? (
+            <div className="profile">
+              <div className="avatar">{initial}</div>
+              <span className="profile-text">
+                <b title={user.email}>{user.email}</b>
+                <small>{tr("signedIn")}</small>
+              </span>
+              <button
+                className="profile-action"
+                onClick={() => {
+                  void signOut();
+                  setMenuOpen(false);
+                }}
+              >
+                {tr("signOut")}
+              </button>
+            </div>
+          ) : (
+            <Link className="profile" to="/auth" onClick={() => setMenuOpen(false)}>
+              <div className="avatar">F</div>
+              <span className="profile-text">
+                <b>{tr("farmerProfile")}</b>
+                <small>{tr("signIn")}</small>
+              </span>
+            </Link>
+          )}
         </div>
       </aside>
       <main className="main">
@@ -143,7 +162,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <button className="icon-btn" title="Notifications" aria-label="Notifications">
               <Bell size={17} strokeWidth={1.8} aria-hidden />
             </button>
-            <div className="avatar">F</div>
+            <Link className="avatar" to={user ? "/reports" : "/auth"} aria-label={user ? tr("myReports") : tr("signIn")}>
+              {initial}
+            </Link>
           </div>
         </header>
         <div className="content">{children}</div>

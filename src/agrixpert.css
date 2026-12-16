@@ -181,3 +181,30 @@ dialog.feature-dialog{border-radius:18px;padding:28px;width:min(560px,calc(100% 
 .section-head{gap:16px}
 .section-head .text-btn{white-space:nowrap;flex-shrink:0}
 @media(max-width:760px){.date-pill{display:none}.section-head{flex-wrap:wrap;gap:6px 16px}}
+
+/* Accounts, saved questions and microphone state */
+.app-shell a.profile{text-decoration:none;color:inherit;border-radius:10px}
+.app-shell a.profile:hover b{text-decoration:underline}
+.profile-text{min-width:0;flex:1}
+.profile-text b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-action{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font:600 12px "DM Sans";color:var(--forest2);cursor:pointer;flex-shrink:0}
+.profile-action:hover{border-color:var(--leaf)}
+.app-shell a.avatar{display:grid;place-items:center;text-decoration:none;border-radius:50%}
+.sync-note{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--sage);color:#3f5145;font-size:14px;line-height:1.5;max-width:780px}
+.sync-note a{color:var(--forest);font-weight:700}
+.auth-card{max-width:440px}
+.auth-msg{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--forest2)}
+.auth-msg.error{color:#a63d2f}
+.auth-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.auth-links .text-btn{border:0;background:transparent;padding:0;cursor:pointer}
+.history-panel{margin-top:22px}
+.history-panel .section-head{margin-top:0}
+.history-panel .sync-note{margin:0}
+.history-list details{border-top:1px solid var(--line);padding:12px 0}
+.history-list details:first-child{border-top:0}
+.history-list summary{display:flex;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;font-size:14.5px}
+.history-list summary small{color:var(--ax-muted);font-weight:400;flex-shrink:0}
+.history-list p{margin:10px 0 0;white-space:pre-wrap;font-size:14px;line-height:1.6;color:#3f5145}
+.btn.icon-only.listening{background:#c8473a;border-color:#c8473a;color:#fff;animation:ax-pulse 1.2s ease-in-out infinite}
+@keyframes ax-pulse{50%{box-shadow:0 0 0 6px rgba(200,71,58,.18)}}
+@media(prefers-reduced-motion:reduce){.btn.icon-only.listening{animation:none}}

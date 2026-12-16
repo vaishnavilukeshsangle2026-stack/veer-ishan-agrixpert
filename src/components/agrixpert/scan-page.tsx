@@ -180,8 +180,11 @@ export function ScanPage({ mode }: { mode: "scanner" | "doctor" }) {
               className="btn ghost"
               style={{ marginTop: 10 }}
               onClick={() => {
-                saveReport("Plant scan", result.plant, result.symptoms);
-                toast("Report saved on this device.");
+                saveReport("Plant scan", result.plant, result.symptoms).then(
+                  (where) =>
+                    toast(where === "account" ? "Report saved to your account." : "Report saved on this device."),
+                  () => toast("The report could not be saved. Please try again."),
+                );
               }}
             >
               Save report

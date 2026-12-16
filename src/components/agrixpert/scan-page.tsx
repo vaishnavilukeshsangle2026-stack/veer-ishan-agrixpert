@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { ImagePlus } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { analysePlant } from "@/lib/ai.functions";
 import { useApp } from "./app-context";
@@ -117,7 +118,9 @@ export function ScanPage({ mode }: { mode: "scanner" | "doctor" }) {
           />
           <label htmlFor="plantImage">Upload plant / leaf photo</label>
           <label className="upload" htmlFor="plantImage">
-            <div style={{ fontSize: 30 }}>📷</div>
+            <span className="upload-icon">
+              <ImagePlus size={24} strokeWidth={1.6} aria-hidden />
+            </span>
             <b>Choose a plant photo</b>
             <p className="muted">JPG, PNG or WEBP · clear, well-lit leaf photo works best</p>
             <input

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { useApp } from "@/components/agrixpert/app-context";
+import { FeatureIcon } from "@/components/agrixpert/icons";
 import { PageTitle } from "@/components/agrixpert/parts";
 import { features } from "@/lib/agrixpert-data";
 import { pageHead } from "@/lib/seo";
@@ -28,8 +29,7 @@ function ToolsPage() {
         desc="Explore the AGRIXPERT collection of 40+ plant, soil, weather and farm-planning tools."
       />
       <input
-        className="form-card"
-        style={{ maxWidth: "100%", width: "100%", marginBottom: 15 }}
+        className="tool-filter"
         aria-label="Filter tools by name"
         placeholder="Filter tools by name..."
         value={q ?? ""}
@@ -52,10 +52,12 @@ function ToolsPage() {
                 if (e.key === "Enter") openFeature(f[4]);
               }}
             >
-              <div className="feature-icon">{f[2]}</div>
+              <div className="feature-icon">
+                <FeatureIcon featureKey={f[4]} tag={f[3]} />
+              </div>
               <h3>{f[0]}</h3>
               <p>{f[1]}</p>
-              <span>OPEN TOOL →</span>
+              <span>Open tool →</span>
             </article>
           ))}
       </div>

@@ -1,5 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
+import { CalendarDays, ClipboardList, Droplets, Languages, Leaf, Recycle, RefreshCw, Sprout, Wheat } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/agrixpert/app-context";
 import { FeatureCard } from "@/components/agrixpert/parts";
@@ -42,7 +43,10 @@ function Index() {
           <h1>{tr("greeting")}</h1>
           <p>{tr("subGreeting")}</p>
         </div>
-        <div className="date-pill">◷ &nbsp; {today}</div>
+        <div className="date-pill">
+          <CalendarDays size={15} strokeWidth={1.8} aria-hidden />
+          {today}
+        </div>
       </div>
       <section className="hero">
         <div className="hero-copy">
@@ -50,35 +54,45 @@ function Index() {
           <h2>{tr("heroTitle")}</h2>
           <p>{tr("heroText")}</p>
           <Link className="btn light" to="/scanner">
-            {tr("scanNow")} &nbsp; →
+            {tr("scanNow")} →
           </Link>
         </div>
-        <div className="hero-art">🌿</div>
+        <div className="hero-art" aria-hidden>
+          <Leaf size={72} strokeWidth={1.2} />
+        </div>
       </section>
       <div className="stats">
         <div className="stat">
-          <div className="stat-icon">🌱</div>
+          <div className="stat-icon">
+            <Sprout size={20} strokeWidth={1.8} aria-hidden />
+          </div>
           <div>
             <small>SMART TOOLS</small>
             <b>40+</b>
           </div>
         </div>
         <div className="stat">
-          <div className="stat-icon">🌐</div>
+          <div className="stat-icon">
+            <Languages size={20} strokeWidth={1.8} aria-hidden />
+          </div>
           <div>
             <small>LANGUAGES</small>
             <b>03</b>
           </div>
         </div>
         <div className="stat">
-          <div className="stat-icon">📋</div>
+          <div className="stat-icon">
+            <ClipboardList size={20} strokeWidth={1.8} aria-hidden />
+          </div>
           <div>
             <small>SAVED REPORTS</small>
             <b>{reports.length}</b>
           </div>
         </div>
         <div className="stat">
-          <div className="stat-icon">♻</div>
+          <div className="stat-icon">
+            <Recycle size={20} strokeWidth={1.8} aria-hidden />
+          </div>
           <div>
             <small>FOCUS</small>
             <b>Eco</b>
@@ -123,21 +137,27 @@ function Index() {
         <section className="panel">
           <h3>{tr("tipsTitle")}</h3>
           <div className="tip">
-            <span className="tip-icon">💧</span>
+            <span className="tip-icon">
+              <Droplets size={18} strokeWidth={1.8} aria-hidden />
+            </span>
             <div>
               <b>Check soil before watering</b>
               <p>Touch the topsoil first. Water only when the crop needs it.</p>
             </div>
           </div>
           <div className="tip">
-            <span className="tip-icon">🍂</span>
+            <span className="tip-icon">
+              <Wheat size={18} strokeWidth={1.8} aria-hidden />
+            </span>
             <div>
               <b>Keep soil covered</b>
               <p>Mulch can reduce evaporation and help protect soil.</p>
             </div>
           </div>
           <div className="tip">
-            <span className="tip-icon">🌾</span>
+            <span className="tip-icon">
+              <RefreshCw size={18} strokeWidth={1.8} aria-hidden />
+            </span>
             <div>
               <b>Rotate crop families</b>
               <p>Plan crop rotation to support soil health.</p>

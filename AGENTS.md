@@ -37,3 +37,5 @@ use the editor.
 - AI calls go through `src/lib/ai.server.ts` (Lovable AI Gateway, streamed and read to the end on the server), exposed by `src/lib/ai.functions.ts`. Why: replaces the original Python backend; keys never reach the browser.
 - Saved reports stay in the browser (`localStorage`, key `agrixpertReports`). Why: the site has no accounts, same as the original.
 - Weather comes from `getWeather` in `src/lib/weather.functions.ts` (a keyless public forecast service), shared through `src/lib/weather-query.ts`; on any failure it returns sample mode and pages label the numbers as samples. Why: the user chose live weather without an account, and the page must never break when the service is down.
+- Visual refinements go in the "Refined look" block at the end of `src/agrixpert.css`, which overrides the ported rules above it; mobile overrides must be restated after it. Why: the ported rules are minified and later rules win.
+- Interface icons are lucide line icons; tool icons come from `FeatureIcon` in `src/components/agrixpert/icons.tsx` (by tool key, then tag), not the glyphs in the data file. Why: one consistent, professional icon style.

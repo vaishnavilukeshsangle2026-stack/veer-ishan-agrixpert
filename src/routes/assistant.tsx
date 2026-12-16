@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { Mic, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useApp } from "@/components/agrixpert/app-context";
 import { PageTitle } from "@/components/agrixpert/parts";
@@ -106,15 +107,16 @@ function AssistantPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
-          <button className="btn" disabled={mutation.isPending}>
-            Send
+          <button type="button" className="btn ghost icon-only" title="Speak" aria-label="Speak" onClick={onVoice}>
+            <Mic size={18} strokeWidth={1.8} aria-hidden />
           </button>
-          <button type="button" className="btn ghost" title="Speak" onClick={onVoice}>
-            ♫
+          <button className="btn with-icon" disabled={mutation.isPending}>
+            Send
+            <Send size={15} strokeWidth={2} aria-hidden />
           </button>
         </form>
       </div>
-      <p className="muted">
+      <p className="muted chat-note">
         AI answers are educational guidance. Confirm disease or pest treatment with a local agricultural expert.
       </p>
     </>

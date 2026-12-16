@@ -1,4 +1,5 @@
 import { useApp } from "./app-context";
+import { FeatureIcon } from "./icons";
 
 export function PageTitle({ title, desc }: { title: string; desc: string }) {
   return (
@@ -12,7 +13,7 @@ export function PageTitle({ title, desc }: { title: string; desc: string }) {
 
 export function FeatureCard({ feature }: { feature: readonly [string, string, string, string, string] }) {
   const { openFeature } = useApp();
-  const [name, desc, icon, tag, key] = feature;
+  const [name, desc, , tag, key] = feature;
   return (
     <article
       className="feature-card"
@@ -24,7 +25,9 @@ export function FeatureCard({ feature }: { feature: readonly [string, string, st
       }}
     >
       <div className="feature-top">
-        <div className="feature-icon">{icon}</div>
+        <div className="feature-icon">
+          <FeatureIcon featureKey={key} tag={tag} />
+        </div>
         <span className="tag">{tag}</span>
       </div>
       <h3>{name}</h3>

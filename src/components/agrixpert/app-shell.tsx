@@ -1,4 +1,20 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import {
+  Bell,
+  Bug,
+  CloudSun,
+  FileText,
+  Home,
+  Layers,
+  LayoutGrid,
+  Lightbulb,
+  Menu,
+  MessageCircle,
+  ScanLine,
+  Search,
+  Sprout,
+  Stethoscope,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
 import logoMark from "@/assets/agrixpert-logo-mark.png.asset.json";
 import type { Lang } from "@/lib/agrixpert-data";
@@ -7,19 +23,19 @@ import { FeatureDialog } from "./feature-dialog";
 
 const nav = [
   { label: "workspace" },
-  { to: "/", icon: "⌂", key: "overview" },
-  { to: "/scanner", icon: "⌕", key: "plantScanner", ai: true },
-  { to: "/doctor", icon: "✚", key: "plantDoctor", ai: true },
-  { to: "/assistant", icon: "◌", key: "assistant" },
-  { to: "/weather", icon: "☼", key: "weather" },
+  { to: "/", icon: Home, key: "overview" },
+  { to: "/scanner", icon: ScanLine, key: "plantScanner", ai: true },
+  { to: "/doctor", icon: Stethoscope, key: "plantDoctor", ai: true },
+  { to: "/assistant", icon: MessageCircle, key: "assistant" },
+  { to: "/weather", icon: CloudSun, key: "weather" },
   { label: "discover" },
-  { to: "/crops", icon: "♧", key: "cropLibrary" },
-  { to: "/diseases", icon: "✿", key: "diseaseLibrary" },
-  { to: "/soil", icon: "▤", key: "soilInsights" },
-  { to: "/tools", icon: "▦", key: "allTools" },
+  { to: "/crops", icon: Sprout, key: "cropLibrary" },
+  { to: "/diseases", icon: Bug, key: "diseaseLibrary" },
+  { to: "/soil", icon: Layers, key: "soilInsights" },
+  { to: "/tools", icon: LayoutGrid, key: "allTools" },
   { label: "yourFarm" },
-  { to: "/reports", icon: "▧", key: "myReports" },
-  { to: "/tips", icon: "☘", key: "farmingTips" },
+  { to: "/reports", icon: FileText, key: "myReports" },
+  { to: "/tips", icon: Lightbulb, key: "farmingTips" },
 ] as const;
 
 const languageToast: Record<Lang, string> = {
@@ -39,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const crumb = current && "key" in current ? tr(current.key) : "AGRIXPERT";
 
   return (
-    <div className="app-shell">
+    <div className="app-shell antialiased">
       <div className={`sidebar-backdrop${menuOpen ? " open" : ""}`} onClick={() => setMenuOpen(false)} />
       <aside className={`sidebar${menuOpen ? " open" : ""}`}>
         <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
@@ -61,7 +77,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               className={`nav-link${pathname === item.to ? " active" : ""}`}
               onClick={() => setMenuOpen(false)}
             >
-              <span>{item.icon}</span>
+              <span className="nav-icon">
+                <item.icon size={18} strokeWidth={1.8} aria-hidden />
+              </span>
               <span>{tr(item.key)}</span>
               {"ai" in item && <em>AI</em>}
             </Link>
@@ -69,7 +87,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
         <div className="sidebar-bottom">
           <div className="eco-card">
-            <span>🌱</span>
+            <span className="eco-icon">
+              <Sprout size={18} strokeWidth={1.8} aria-hidden />
+            </span>
             <b>{tr("smallSteps")}</b>
             <p>{tr("ecoText")}</p>
           </div>
@@ -86,7 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="main">
         <header className="topbar">
           <button className="mobile-menu" aria-label="Menu" onClick={() => setMenuOpen((open) => !open)}>
-            ☰
+            <Menu size={22} aria-hidden />
           </button>
           <div className="breadcrumb">
             <span>{tr("workspace")}</span>
@@ -95,7 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="top-actions">
             <label className="searchbox">
-              <span>⌕</span>
+              <Search size={16} aria-hidden />
               <input
                 aria-label={tr("searchPlaceholder")}
                 placeholder={tr("searchPlaceholder")}
@@ -120,8 +140,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               <option value="hi">हिन्दी</option>
               <option value="mr">मराठी</option>
             </select>
-            <button className="icon-btn" title="Notifications">
-              ♧
+            <button className="icon-btn" title="Notifications" aria-label="Notifications">
+              <Bell size={17} strokeWidth={1.8} aria-hidden />
             </button>
             <div className="avatar">F</div>
           </div>
